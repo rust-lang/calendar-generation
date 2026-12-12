@@ -13,7 +13,10 @@ runs:
   using: "composite"
   steps:
     - name: Install Rust toolchain
-      uses: dtolnay/rust-toolchain@stable
+      run: rustup install ${TOOLCHAIN} && rustup default ${TOOLCHAIN}
+      shell: bash
+      env:
+        TOOLCHAIN: stable
     - name: Build toml-to-ical
       run: cargo install --path toml-to-ical-bin
       shell: bash
