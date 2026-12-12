@@ -22,7 +22,8 @@ runs:
       shell: bash
       working-directory: ${{ github.action_path }}
     - name: Convert TOML calendars definitions to iCalendar documents
-      run: ${GITHUB_ACTION_PATH}/action.sh ${INPUTS_INPUT_DIRECTORY} ${{ inputs.output_directory }}
+      run: ${GITHUB_ACTION_PATH}/action.sh ${INPUTS_INPUT_DIRECTORY} ${INPUTS_OUTPUT_DIRECTORY}
       shell: bash
       env:
         INPUTS_INPUT_DIRECTORY: ${{ inputs.input_directory }}
+        INPUTS_OUTPUT_DIRECTORY: ${{ inputs.output_directory }}
