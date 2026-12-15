@@ -13,11 +13,17 @@ runs:
   using: "composite"
   steps:
     - name: Install Rust toolchain
-      uses: dtolnay/rust-toolchain@stable
+      run: rustup install ${TOOLCHAIN} && rustup default ${TOOLCHAIN}
+      shell: bash
+      env:
+        TOOLCHAIN: stable
     - name: Build toml-to-ical
       run: cargo install --path toml-to-ical-bin
       shell: bash
       working-directory: ${{ github.action_path }}
     - name: Convert TOML calendars definitions to iCalendar documents
-      run: ${{ github.action_path }}/action.sh ${{ inputs.input_directory }} ${{ inputs.output_directory }}
+      run: ${GITHUB_ACTION_PATH}/action.sh ${INPUTS_INPUT_DIRECTORY} ${INPUTS_OUTPUT_DIRECTORY}
       shell: bash
+      env:
+        INPUTS_INPUT_DIRECTORY: ${{ inputs.input_directory }}
+        INPUTS_OUTPUT_DIRECTORY: ${{ inputs.output_directory }}
